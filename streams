@@ -1,0 +1,116 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
+
+public class Student {
+
+    private String name;
+    private int age;
+    private String major;
+
+    // Constructor
+    public Student(String name, int age, String major) {
+        this.name = name;
+        this.age = age;
+        this.major = major;
+    }
+
+    // Getters
+    public String getName() {
+        return name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public String getMajor() {
+        return major;
+    }
+
+    // Setters
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public void setMajor(String major) {
+        this.major = major;
+    }
+
+    @Override
+    public String toString() {
+        return "Student{name='" + name +
+                "', age=" + age +
+                ", major='" + major + "'}";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Student)) return false;
+
+        Student student = (Student) o;
+
+        return age == student.age &&
+                Objects.equals(name, student.name) &&
+                Objects.equals(major, student.major);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, age, major);
+    }
+
+    public static void main(String[] args) {
+
+        List<Student> students = new ArrayList<>();
+
+        students.add(new Student("Alice", 20, "Computer Science"));
+        students.add(new Student("Bob", 22, "Mathematics"));
+        students.add(new Student("Charlie", 19, "Physics"));
+        students.add(new Student("Diana", 21, "Computer Science"));
+        students.add(new Student("Eve", 23, "Mathematics"));
+
+        // 1. Students older than 20
+        System.out.println("Students older than 20:");
+
+        List<Student> olderThan20 = students.stream()
+                .filter(student -> student.getAge() > 20)
+                .collect(Collectors.toList());
+
+        olderThan20.forEach(System.out::println);
+
+        // 2. Names in uppercase
+        System.out.println("\nNames in uppercase:");
+
+        List<String> upperNames = students.stream()
+                .map(student -> student.getName().toUpperCase())
+                .collect(Collectors.toList());
+
+        upperNames.forEach(System.out::println);
+
+        // 3. Computer Science students
+        System.out.println("\nComputer Science students:");
+
+        List<Student> csStudents = students.stream()
+                .filter(student -> student.getMajor().equalsIgnoreCase("Computer Science"))
+                .collect(Collectors.toList());
+
+        csStudents.forEach(System.out::println);
+
+        // 4. Students aged between 20 and 22
+        System.out.println("\nStudents aged 20 to 22:");
+
+        List<String> names = students.stream()
+                .filter(student -> student.getAge() >= 20 && student.getAge() <= 22)
+                .map(Student::getName)
+                .collect(Collectors.toList());
+
+        names.forEach(System.out::println);
+    }
+}
